@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWS | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="adminLoginScreen" class="admin-login-screen">
+    <div class="admin-login-box">
+        <h1>PRIYANSH WEB STUDIO</h1>
+        <p>ADMIN CONTROL CENTER</p>
+
+        <form id="adminLoginForm">
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit">LOGIN TO DASHBOARD</button>
+            <p id="adminLoginMessage"></p>
+        </form>
+    </div>
+</div>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>PWS<span>.</span></h2>
+            <small>ADMIN CONTROL CENTER</small>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a class="active" href="#">▦ Dashboard</a>
+            <a href="#">▤ All Requests</a>
+            <a href="#">✉ New Requests</a>
+            <a href="#">◷ Pending Projects</a>
+            <a href="#">✓ Completed Projects</a>
+        </nav>
+
+        <p class="menu-label">MANAGEMENT</p>
+
+        <nav>
+            <a href="#">♙ Customers</a>
+            <a href="#">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, Admin.</p>
+            </div>
+            <div class="admin-profile">
+                <span>ADMIN</span>
+                <div class="avatar">P</div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span>PRIYANSH WEB STUDIO</span>
+                <h2>Control Your Digital Business.</h2>
+                <p>Manage requests, customers and projects from one place.</p>
+            </div>
+            <div class="banner-symbol">✦</div>
+        </section>
+<!-- COMMAND CENTER -->
+
+<section class="command-center">
+
+<!-- COMMAND SEARCH -->
+
+<div class="command-search">
+
+    <div class="search-title">
+        <span>⌕</span>
+        <div>
+            <h3>Command Search</h3>
+            <p>Quickly find anything in your workspace.</p>
+        </div>
+    </div>
+
+    <div class="command-search-box">
+        <span>⌕</span>
+        <input
+            type="text"
+            id="commandSearch"
+            placeholder="Search requests, customers, projects..."
+        >
+        <kbd>CTRL + K</kbd>
+    </div>
+
+    <div class="command-search-results" id="commandSearchResults"></div>
+
+</div>
+
+<!-- END COMMAND SEARCH -->
+<!-- GLOBAL QUICK ACTIONS -->
+
+<div class="global-actions">
+
+    <button type="button" class="global-action-btn" data-action="request">
+        <span>✦</span>
+        <b>New Request</b>
+    </button>
+
+    <button type="button" class="global-action-btn" data-action="customer">
+        <span>◈</span>
+        <b>New Customer</b>
+    </button>
+
+    <button type="button" class="global-action-btn" data-action="project">
+        <span>▣</span>
+        <b>New Project</b>
+    </button>
+
+    <button type="button" class="global-action-btn" data-action="settings">
+        <span>⚙</span>
+        <b>System Settings</b>
+    </button>
+
+</div>
+
+<!-- END GLOBAL QUICK ACTIONS -->
+
+    <div class="command-heading">
+        <div>
+            <span>BUSINESS COMMAND CENTER</span>
+            <h2>Overview & Insights</h2>
+            <p>Your business at a glance.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            System Ready
+        </div>
+<div class="quick-actions">
+
+    <div class="quick-action-card">
+        <span>✦</span>
+        <h3>Manage Requests</h3>
+        <p>Review customer inquiries</p>
+        <button onclick="document.querySelector('.requests-panel').scrollIntoView({behavior:'smooth'})">
+            Open Requests →
+        </button>
+    </div>
+
+    <div class="quick-action-card">
+        <span>◈</span>
+        <h3>Customers</h3>
+        <p>Customer management workspace</p>
+        <button onclick="alert('Customer Management will be added in its module.')">
+            Open Customers →
+        </button>
+    </div>
+
+    <div class="quick-action-card">
+        <span>▣</span>
+        <h3>Projects</h3>
+        <p>Track your active projects</p>
+        <button onclick="alert('Project Management will be added in its module.')">
+            Open Projects →
+        </button>
+    </div>
+
+</div>
+    </div>
+<div class="business-insights">
+
+    <div class="insight-card">
+        <span>◉ BUSINESS ACTIVITY</span>
+        <h3 id="activityStatus">No Activity</h3>
+        <p>Recent business operations</p>
+    </div>
+
+    <div class="insight-card">
+        <span>◷ PENDING WORK</span>
+        <h3 id="pendingStatus">0 Tasks</h3>
+        <p>Tasks awaiting completion</p>
+    </div>
+
+    <div class="insight-card">
+        <span>↗ GROWTH OVERVIEW</span>
+        <h3 id="growthStatus">Getting Started</h3>
+        <p>Business performance overview</p>
+    </div>
+
+</div>
+
+<!-- BUSINESS ACTIVITY PANEL -->
+
+<div class="activity-panel">
+
+    <div class="activity-header">
+        <div>
+            <span>BUSINESS MONITOR</span>
+            <h2>Live Activity</h2>
+            <p>Recent business operations and updates.</p>
+        </div>
+
+        <span class="activity-indicator">
+            ● Activity Monitor
+        </span>
+    </div>
+
+    <div class="activity-content">
+
+        <div class="activity-item">
+            <div class="activity-icon">✦</div>
+            <div>
+                <h3>Customer Requests</h3>
+                <p id="lastRequestActivity">No requests recorded yet.</p>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <div class="activity-icon">◷</div>
+            <div>
+                <h3>Pending Tasks</h3>
+                <p id="lastTaskActivity">No pending tasks recorded.</p>
+            </div>
+        </div>
+
+        <div class="activity-item">
+            <div class="activity-icon">⚙</div>
+            <div>
+                <h3>System Updates</h3>
+                <p>Activity monitor initialized.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- END BUSINESS ACTIVITY PANEL -->
+
+<!-- ACTIVITY HISTORY -->
+
+<div class="activity-history-panel">
+
+    <div class="activity-history-header">
+        <div>
+            <span>SYSTEM LOGS</span>
+            <h2>Activity History</h2>
+            <p>Track recent actions in your admin workspace.</p>
+        </div>
+
+        <button type="button" id="clearActivityHistory">
+            Clear History
+        </button>
+    </div>
+<!-- ACTIVITY HISTORY FILTERS -->
+
+<div class="activity-history-tools">
+
+    <input
+        type="text"
+        id="activityHistorySearch"
+        placeholder="Search activity..."
+    >
+
+    <select id="activityCategoryFilter">
+        <option value="all">All Categories</option>
+        <option value="request">Requests</option>
+        <option value="customer">Customers</option>
+        <option value="project">Projects</option>
+        <option value="system">System</option>
+    </select>
+
+    <select id="activityTypeFilter">
+        <option value="all">All Activity Types</option>
+        <option value="action">Actions</option>
+        <option value="success">Success</option>
+        <option value="error">Errors</option>
+    </select>
+
+    <button type="button" id="exportActivityHistory">
+        Export History
+    </button>
+
+</div>
+
+<!-- END ACTIVITY HISTORY FILTERS -->
+<!-- ADVANCED DATE FILTERS -->
+
+<div class="activity-date-tools">
+
+    <select id="activityDateFilter">
+        <option value="all">All Time</option>
+        <option value="today">Today</option>
+        <option value="7days">Last 7 Days</option>
+        <option value="30days">Last 30 Days</option>
+    </select>
+
+    <input
+        type="date"
+        id="activityStartDate"
+        title="Start Date"
+    >
+
+    <input
+        type="date"
+        id="activityEndDate"
+        title="End Date"
+    >
+
+    <select id="activitySortOrder">
+        <option value="newest">Latest First</option>
+        <option value="oldest">Oldest First</option>
+    </select>
+
+</div>
+
+<!-- END ADVANCED DATE FILTERS -->
+
+<!-- ACTIVITY DETAILS MODAL -->
+
+<div id="activityDetailsModal" class="activity-details-modal">
+
+    <div class="activity-details-content">
+
+        <div class="activity-details-header">
+            <h2>Activity Details</h2>
+            <button type="button" id="closeActivityDetails">×</button>
+        </div>
+
+        <div id="activityDetailsContent">
+            Select an activity to view details.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- END ACTIVITY DETAILS MODAL -->
+
+    <div id="activityHistoryList">
+        <div class="activity-empty">
+            No activity recorded yet.
+        </div>
+    </div>
+
+</div>
+
+<!-- END ACTIVITY HISTORY -->
+
+<!-- SYSTEM HEALTH MONITOR -->
+
+<div class="system-health-panel">
+
+    <div class="health-heading">
+        <div>
+            <span>SYSTEM MONITORING</span>
+            <h2>System Health</h2>
+            <p>Monitor your business control center.</p>
+        </div>
+        <span class="health-badge">MONITOR</span>
+    </div>
+
+    <div class="health-grid">
+
+        <div class="health-card">
+            <span class="health-icon">◈</span>
+            <div>
+                <h3>Admin Panel</h3>
+                <p><span class="health-dot ready"></span> Interface Loaded</p>
+            </div>
+        </div>
+
+        <div class="health-card">
+            <span class="health-icon">⌘</span>
+            <div>
+                <h3>Main Website</h3>
+                <p><span class="health-dot warning"></span> Connection Not Checked</p>
+            </div>
+        </div>
+
+        <div class="health-card">
+            <span class="health-icon">▤</span>
+            <div>
+                <h3>Database</h3>
+                <p><span class="health-dot warning"></span> Not Connected</p>
+            </div>
+        </div>
+
+        <div class="health-card">
+            <span class="health-icon">◷</span>
+            <div>
+                <h3>Last Updated</h3>
+                <p id="lastUpdatedTime">Waiting for system check</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- END SYSTEM HEALTH MONITOR -->
+
+</section>
+
+<!-- END COMMAND CENTER -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <span>Total Requests</span>
+        <h2 id="totalRequests">00</h2>
+        <small>All customer requests</small>
+    </div>
+
+    <div class="stat-card">
+        <span>New Requests</span>
+        <h2 id="newRequests">00</h2>
+        <small>Awaiting review</small>
+    </div>
+
+    <div class="stat-card">
+        <span>In Progress</span>
+        <h2 id="progressRequests">00</h2>
+        <small>Active projects</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Completed</span>
+        <h2 id="completedRequests">00</h2>
+        <small>Finished projects</small>
+    </div>
+
+</section>
+        <section class="requests-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Requests</h2>
+                    <p>Manage your latest customer inquiries.</p>
+                </div>
+                <button>View All →</button>
+            </div>
+<div class="request-tools">
+    <input type="text" id="requestSearch" placeholder="Search customer name...">
+
+    <select id="requestFilter">
+        <option value="all">All Requests</option>
+        <option value="new">New Requests</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+    </select>
+</div>
+
+            <div class="request-table-wrapper">
+    <table class="request-table">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Website Type</th>
+                <th>Budget</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="requestTableBody">
+            <tr class="empty-row">
+                <td colspan="5">No customer requests yet.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<!-- REQUEST DETAILS POPUP -->
+
+<div class="request-modal" id="requestModal">
+    <div class="request-modal-content">
+        <button class="modal-close" id="closeModal">×</button>
+
+        <h2>Request Details</h2>
+        <p>Customer information will appear here.</p>
+
+        <div class="modal-details" id="modalDetails">
+            No request selected.
+        </div>
+    </div>
+</div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Priyansh Web Studio. Admin Control Center.
+        </footer>
+
+    </main>
+</div>
+<script src="admin.js"></script>
+<script type="module" src="admin-auth.js"></script>
+<script type="module" src="admin-data.js"></script>
+</body>
+</html>
+
+
